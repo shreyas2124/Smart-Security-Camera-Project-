@@ -1,25 +1,19 @@
-# Smart-Security-Camera-Project-
+# Smart Security Camera (KiCad PCB Project)
 
-* Project Overview - 
+## Project Overview
+This project is a battery-powered smart security camera designed for homes that stay empty during daytime working hours. Rather than recording continuously, the hardware stays in low-power standby and captures images only when motion is detected, transmitting them over Wi-Fi to a mobile phone where software handles face recognition and storage. By operating strictly during predefined daytime hours and staying inactive at night, the system avoids unnecessary power drain and keeps the hardware lean.
 
-   The idea is to develop a battery-powered smart security camera primarily designed for homes where everyone leaves for work during the daytime.
+### Design Thought Process & Key Decisions
 
-   Instead of continuously recording, the device captures images whenever movement is detected. The captured images are transmitted to a mobile phone over Wi-Fi,
-   where software processes them and decides whether they should be retained or discarded.
+**1. Day/Night Operation & Camera Selection**
 
-   The device is designed to operate during predefined daytime hours and remain inactive at night, when family members are typically back home. This helps avoid
-   unnecessary operation and conserve battery power.
+* Initially considered a night-vision camera to avoid adding an external light-sensing circuit for day/night detection.
+* Explored using the ESP32’s internal RTC/timekeeping to run the device on a predefined daytime schedule instead of sensing ambient light.
+* **Decision:** Use a standard HD camera (no night vision) with software-based scheduling—reducing component count, PCB complexity, and unnecessary power draw.
 
-* Design Thought Process and Decision Making - 
+**2. Battery & Power Architecture**
 
-  While brainstorming the hardware architecture, I initially considered using a night-vision camera. My intention was to avoid adding an additional light-sensing
-  circuit, such as a light sensor, to detect whether it was daytime or nighttime.
+* Initially considered a 5V battery setup, then aligned the design to standard **3.7V rechargeable lithium cells** since the ESP32 and camera operate on 3.3V.
+* Compared cylindrical **18650 Li-ion** cells (bulky for a slim wall-mounted enclosure) against flat **LiPo pouch** cells (compact and space-efficient).
+* **Decision:** Use a **3.7V 5000mAh LiPo battery** with an **onboard USB charging circuit** and **3.3V regulation**—keeping the enclosure compact while providing long runtime and self-contained recharging.
 
-  With a regular HD camera, I would need an additional mechanism to determine the surrounding light conditions if I wanted the device to automatically change its
-  operation based on day and night.
-
-  During further research, I explored using the ESP32's internal RTC (Real-Time Clock) capabilities to maintain the current time and control the device based on a
-  predefined schedule.
-
-  This led me to reconsider the original hardware architecture. Instead of detecting actual ambient light conditions, the ESP32 could use the current time to
-  determine when the device should be active or inactive.
