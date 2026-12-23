@@ -17,3 +17,6 @@ This project is a battery-powered smart security camera designed for homes that 
 * Compared cylindrical **18650 Li-ion** cells (bulky for a slim wall-mounted enclosure) against flat **LiPo pouch** cells (compact and space-efficient).
 * **Decision:** Use a **3.7V 5000mAh LiPo battery** with an **onboard USB charging circuit** and **3.3V regulation**—keeping the enclosure compact while providing long runtime and self-contained recharging.
 
+## System Architecture
+<img width="633" height="314" alt="Smart Security Camera (1)" src="https://github.com/user-attachments/assets/4a01bf23-5b51-4fd2-8a7d-d41333b22cd2" />
+
